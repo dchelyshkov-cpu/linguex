@@ -1,0 +1,669 @@
+:root {
+  --navy: #041b2d;
+  --blue: #006ba6;
+  --cyan: #54d4f2;
+  --ink: #e8eef2;
+  --muted: #8a9aa8;
+  --dark: #03192a;
+  --card-top: #102c45;
+  --card-bot: #0b2236;
+  --line: rgba(84,212,242,0.16);
+  --font: "Onest", sans-serif;
+  --gap: 16px;
+  --pp: 24px;
+  --radius: 14px;
+}
+
+* { box-sizing: border-box; margin: 0; padding: 0; }
+html, body { height: 100%; }
+body {
+  font-family: var(--font);
+  background: var(--dark);
+  color: var(--ink);
+  -webkit-font-smoothing: antialiased;
+  line-height: 1.55;
+}
+
+/* The outer canvas keeps the existing one-screen composition. */
+.bento {
+  width: 100%;
+  max-width: 1800px;
+  height: 100vh;
+  height: 100svh;
+  min-height: 0;
+  margin: 0 auto;
+  padding: var(--gap) var(--pp);
+  display: grid;
+  grid-template-rows: 54px minmax(0, 1fr) minmax(42px, auto);
+  gap: var(--gap);
+  overflow: hidden;
+}
+
+.card {
+  background: linear-gradient(180deg, var(--card-top) 0%, var(--card-bot) 100%);
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+  padding: 20px 24px;
+  display: flex;
+  flex-direction: column;
+  position: relative;
+  overflow: hidden;
+  transition: border-color 0.4s ease, box-shadow 0.4s ease;
+  min-width: 0;
+  box-shadow: inset 0 1px 0 rgba(255,255,255,0.04), 0 2px 8px rgba(0,0,0,0.15);
+}
+.card:hover {
+  border-color: rgba(84,212,242,0.4);
+  box-shadow: inset 0 1px 0 rgba(255,255,255,0.06), 0 4px 16px rgba(0,0,0,0.25);
+}
+
+/* Header: the current site's menu is retained. */
+.c-header {
+  min-height: 54px;
+  flex-direction: row;
+  align-items: center;
+  justify-content: space-between;
+  padding: 0 20px;
+  position: relative;
+}
+.hdr-brand { display: flex; align-items: center; gap: 12px; }
+.logo { width: 32px; height: 32px; flex-shrink: 0; }
+.hdr-brand-text { display: flex; flex-direction: column; justify-content: center; }
+.hdr-title {
+  font-size: 14px;
+  font-weight: 700;
+  color: #fff;
+  letter-spacing: 0.02em;
+  line-height: 1.2;
+}
+.hdr-subtitle {
+  font-size: 10px;
+  font-weight: 500;
+  color: var(--cyan);
+  letter-spacing: 0.05em;
+  text-transform: uppercase;
+  line-height: 1.2;
+  margin-top: 2px;
+}
+.hdr-nav {
+  display: flex;
+  align-items: center;
+  gap: 24px;
+  margin-left: auto;
+}
+.hdr-nav a {
+  color: rgba(255,255,255,0.7);
+  text-decoration: none;
+  font-size: 13px;
+  font-weight: 500;
+  letter-spacing: 0.02em;
+  transition: color 0.2s;
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+}
+.hdr-nav a:hover { color: var(--cyan); }
+.hdr-nav a svg { width: 14px; height: 14px; flex-shrink: 0; }
+.hamburger {
+  display: none;
+  background: none;
+  border: none;
+  cursor: pointer;
+  padding: 6px;
+  flex-direction: column;
+  gap: 4px;
+}
+.hamburger span {
+  display: block;
+  width: 22px;
+  height: 2px;
+  background: var(--cyan);
+  border-radius: 1px;
+  transition: all 0.2s;
+}
+
+/* Main content: equal side columns around one unified center card. */
+.cards-row {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 2fr) minmax(0, 1fr);
+  gap: var(--gap);
+  min-height: 0;
+  align-items: stretch;
+}
+.cards-row > .card { height: 100%; min-height: 0; }
+
+/* Block 3 — brand card on the left. */
+.c-photo {
+  padding: 20px 16px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: radial-gradient(circle at 50% 50%, rgba(84,212,242,0.12) 0%, transparent 70%), linear-gradient(180deg, var(--card-top) 0%, var(--card-bot) 100%);
+}
+.brand-visual {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  width: 100%;
+  gap: 16px;
+}
+.brand-title {
+  font-size: 18px;
+  font-weight: 700;
+  color: #fff;
+  line-height: 1.3;
+  letter-spacing: -0.01em;
+}
+.brand-logo-large {
+  width: clamp(80px, 8vw, 100px);
+  height: clamp(80px, 8vw, 100px);
+  flex-shrink: 0;
+  filter: drop-shadow(0 10px 24px rgba(0,107,166,0.4));
+}
+.brand-subtitle {
+  font-size: 16px;
+  font-weight: 500;
+  color: var(--muted);
+  line-height: 1.4;
+}
+
+/* One center card: label + title + a single left-aligned text flow. */
+.c-main-content { min-height: 0; }
+.card-label {
+  font-size: clamp(10px, 0.15vw + 9.5px, 13px);
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.16em;
+  color: var(--cyan);
+  margin-bottom: 8px;
+  line-height: 1.3;
+}
+.card-title {
+  font-size: clamp(18px, 0.3vw + 17px, 26px);
+  font-weight: 700;
+  letter-spacing: -0.02em;
+  line-height: 1.25;
+  color: #fff;
+  margin-bottom: 14px;
+}
+.card-text {
+  flex: 1 1 auto;
+  min-height: 0;
+  font-size: 14px;
+  line-height: 1.55;
+  color: var(--muted);
+  text-align: left;
+  overflow-y: auto;
+  overflow-x: hidden;
+  padding-right: 8px;
+  scrollbar-width: thin;
+  scrollbar-color: rgba(84,212,242,0.32) transparent;
+}
+.card-text::-webkit-scrollbar { width: 6px; }
+.card-text::-webkit-scrollbar-track { background: transparent; }
+.card-text::-webkit-scrollbar-thumb {
+  background: rgba(84,212,242,0.28);
+  border-radius: 999px;
+}
+.card-text p { margin-bottom: 12px; }
+.card-text p:last-child { margin-bottom: 0; }
+
+/* Block 4 — contact panel on the right, with the original fields. */
+.c-contact {
+  padding: 28px 20px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  gap: 20px;
+  width: 100%;
+  min-height: 0;
+}
+.contact-text { max-width: 100%; }
+.contact-text h2 {
+  font-size: 15px;
+  font-weight: 700;
+  color: #fff;
+  letter-spacing: -0.02em;
+  line-height: 1.25;
+  margin-bottom: 8px;
+}
+.contact-text p {
+  font-size: clamp(13px, 0.3vw + 10px, 16px);
+  color: var(--muted);
+  line-height: 1.45;
+}
+.contact-form {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  align-items: stretch;
+  justify-content: center;
+  width: 100%;
+  max-width: 100%;
+}
+.input-group {
+  flex: 0 0 auto;
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  text-align: center;
+  width: 100%;
+}
+.input-group label {
+  text-align: center;
+  font-size: 10px;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.1em;
+  color: var(--muted);
+  line-height: 1.2;
+  white-space: normal;
+}
+.input-group label span { color: var(--cyan); }
+.input-group input {
+  width: 100%;
+  height: 40px;
+  padding: 0 12px;
+  background: rgba(3,25,42,0.6);
+  border: 1px solid var(--line);
+  border-radius: 8px;
+  color: #fff;
+  font-family: inherit;
+  font-size: 14px;
+  outline: none;
+  transition: border-color 0.2s;
+  text-align: center;
+}
+.input-group input:focus { border-color: var(--cyan); }
+.input-group input::placeholder { color: var(--muted); opacity: 1; text-align: center; }
+.btn-submit {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  height: 40px;
+  width: 100%;
+  flex: 0 0 auto;
+  padding: 0 8px;
+  background: var(--cyan);
+  color: var(--dark);
+  border: 1px solid var(--cyan);
+  font-family: inherit;
+  font-size: 13px;
+  font-weight: 500;
+  letter-spacing: 0.02em;
+  text-transform: none;
+  cursor: pointer;
+  border-radius: 8px;
+  transition: opacity 0.2s ease, background-color 0.2s ease, border-color 0.2s ease;
+  white-space: normal;
+}
+.btn-submit:hover:not(:disabled) { opacity: 0.85; }
+.btn-submit:disabled {
+  background: rgba(3,25,42,0.6);
+  border-color: var(--line);
+  color: var(--muted);
+  cursor: not-allowed;
+}
+
+/* Footer: the current site's footer is retained. */
+.c-footer {
+  display: grid;
+  grid-template-columns: auto 1fr auto;
+  align-items: center;
+  column-gap: 40px;
+  padding: 0 20px;
+  font-size: 12px;
+  color: var(--muted);
+  min-height: 42px;
+}
+.c-footer-links {
+  display: flex;
+  justify-content: center;
+  gap: 24px;
+  font-size: inherit;
+  line-height: inherit;
+}
+.c-footer a {
+  color: rgba(255,255,255,0.55);
+  text-decoration: none;
+  transition: color 0.2s;
+}
+.c-footer a:hover { color: var(--cyan); }
+
+/* Modal menu and focus behavior — unchanged. */
+.menu-modal {
+  position: fixed;
+  inset: 0;
+  z-index: 200;
+  background: rgba(3,25,42,0.85);
+  backdrop-filter: blur(8px);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  opacity: 0;
+  visibility: hidden;
+  transition: opacity 0.25s, visibility 0s linear 0.25s;
+  padding: 24px;
+  overflow-y: auto;
+  overscroll-behavior: contain;
+}
+.menu-modal.active {
+  opacity: 1;
+  visibility: visible;
+  transition: opacity 0.25s;
+}
+.menu-modal-inner {
+  background: linear-gradient(180deg, var(--card-top) 0%, var(--card-bot) 100%);
+  border: 1px solid var(--line);
+  border-radius: 18px;
+  padding: 32px 28px;
+  width: 100%;
+  max-width: 400px;
+  position: relative;
+  transform: translateY(10px);
+  transition: transform 0.25s;
+  box-shadow: inset 0 1px 0 rgba(255,255,255,0.04), 0 20px 60px rgba(0,0,0,0.5);
+}
+.menu-modal.active .menu-modal-inner { transform: translateY(0); }
+.menu-modal-title {
+  font-size: 11px;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.16em;
+  color: var(--cyan);
+  margin-bottom: 20px;
+  text-align: center;
+}
+.menu-modal-nav { display: flex; flex-direction: column; gap: 4px; }
+.menu-modal-nav a {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  padding: 14px 16px;
+  background: transparent;
+  border-radius: 10px;
+  color: #fff;
+  text-decoration: none;
+  font-size: 1rem;
+  font-weight: 500;
+  line-height: 1.4;
+  min-height: 44px;
+  text-align: center;
+  transition: color 0.2s;
+  border: none;
+}
+.menu-modal-nav a:hover { color: var(--cyan); }
+.menu-modal-nav a svg { width: 18px; height: 18px; flex-shrink: 0; }
+.menu-modal-close {
+  position: absolute;
+  top: 14px;
+  right: 14px;
+  width: 36px;
+  height: 36px;
+  background: transparent;
+  border: none;
+  color: var(--muted);
+  font-size: 24px;
+  line-height: 1;
+  cursor: pointer;
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transition: background 0.2s, color 0.2s;
+}
+.menu-modal-close:hover { background: rgba(255,255,255,0.05); color: #fff; }
+
+.honeypot-field {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  margin: -1px;
+  overflow: hidden;
+  clip: rect(0,0,0,0);
+  white-space: nowrap;
+  border: 0;
+}
+body.menu-open { overflow: hidden; }
+.hdr-nav a:focus-visible, .menu-modal-nav a:focus-visible, .c-footer a:focus-visible { color: var(--cyan); }
+a:focus-visible, button:focus-visible { outline: 2px solid var(--cyan); outline-offset: 3px; }
+.input-group input:focus-visible { outline: 2px solid var(--cyan); outline-offset: 2px; }
+
+@media (min-width: 1920px) {
+  :root { --gap: 24px; --pp: 32px; }
+}
+
+/* Tablet: keep the three-column composition; only the outer navigation/footer use their existing compact mode. */
+@media (max-width: 1099px) and (min-width: 769px) {
+  :root { --pp: 20px; }
+  .bento { grid-template-rows: 54px minmax(0, 1fr) auto; }
+  .c-header { min-height: 54px; }
+  .hamburger { display: flex; margin-left: auto; }
+  .hdr-nav { display: none; }
+  .cards-row { grid-template-columns: minmax(0, 1fr) minmax(0, 2fr) minmax(0, 1fr); }
+  .c-photo { padding: 24px 12px; }
+  .brand-visual { flex-direction: column; gap: 14px; }
+  .brand-logo-large { width: 80px; height: 80px; }
+  .c-contact { padding: 20px 12px; gap: 14px; }
+  .contact-text p { font-size: 12px; }
+  .contact-form { gap: 10px; }
+  .input-group label { font-size: 9px; letter-spacing: 0.06em; }
+  .input-group input { height: 36px; font-size: 12px; padding: 0 7px; }
+  .btn-submit { height: 36px; font-size: 11px; }
+  .c-footer {
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    text-align: center;
+    gap: 12px;
+    padding: 24px 20px;
+    height: auto;
+  }
+  .c-footer-links { flex-direction: column; gap: 8px; }
+}
+
+
+/* Medium tablet landscape: use the centre card more efficiently without changing the three-column order. */
+@media (max-width: 1099px) and (min-width: 769px) and (max-height: 900px) {
+  .cards-row { grid-template-columns: minmax(0, 0.9fr) minmax(0, 2.2fr) minmax(0, 0.9fr); }
+  .c-main-content.card { padding: 14px 16px; }
+  .c-main-content .card-text { font-size: 12px; line-height: 1.34; }
+  .c-main-content .card-text p { margin-bottom: 5px; }
+  .c-main-content .card-title { font-size: 18px; margin-bottom: 7px; }
+}
+
+/* Compact, narrow tablet landscape: side cards remain equal while the central text gets the available width. */
+@media (max-width: 850px) and (min-width: 769px) and (max-height: 750px) {
+  .cards-row { grid-template-columns: minmax(0, 0.8fr) minmax(0, 2.4fr) minmax(0, 0.8fr); }
+  .c-main-content.card { padding: 12px; }
+  .c-main-content .card-text { font-size: 12px; line-height: 1.28; }
+  .c-main-content .card-text p { margin-bottom: 5px; }
+  .c-main-content .card-title { margin-bottom: 6px; }
+  .input-group input { font-size: 10px; padding: 0 4px; }
+  .btn-submit { font-size: 10px; }
+}
+
+/* Small landscape / short-screen compact mode. The middle text remains accessible through its own scroll region. */
+@media (max-height: 750px) and (min-width: 769px) {
+  :root { --gap: 10px; }
+  .card { padding: 14px 16px; }
+  .card-text { font-size: 13px; line-height: 1.42; }
+  .card-text p { margin-bottom: 8px; }
+  .card-title { font-size: 18px; margin-bottom: 9px; }
+  .card-label { font-size: 10px; margin-bottom: 6px; }
+  .c-contact { padding: 14px 12px; gap: 10px; }
+  .contact-text p { font-size: 11.5px; }
+  .input-group { gap: 4px; }
+  .input-group label { font-size: 8.5px; }
+  .input-group input, .btn-submit { height: 33px; }
+  .hdr-nav a { font-size: 12px; }
+  .logo { width: 26px; height: 26px; }
+  .c-footer { font-size: 11px; }
+  .brand-logo-large { width: 70px; height: 70px; }
+  .brand-visual { gap: 10px; }
+}
+
+/* Very short landscape screens: keep the full page within one viewport and compact the card contents. */
+@media (max-height: 660px) and (min-width: 769px) {
+  .c-main-content.card { padding: 10px 14px; }
+  .c-main-content .card-label { font-size: 9px; margin-bottom: 4px; }
+  .c-main-content .card-title { font-size: 16px; margin-bottom: 5px; }
+  .c-main-content .card-text { font-size: 11px; line-height: 1.24; padding-right: 4px; }
+  .c-main-content .card-text p { margin-bottom: 4px; }
+  .c-photo { padding: 12px 10px; }
+  .brand-logo-large { width: 64px; height: 64px; }
+  .brand-visual { gap: 8px; }
+  .c-contact { padding: 10px 9px; gap: 8px; }
+  .contact-text h2 { margin-bottom: 5px; }
+  .contact-text p { font-size: 10px; line-height: 1.3; }
+  .contact-form { gap: 7px; }
+  .input-group { gap: 3px; }
+  .input-group label { font-size: 7.5px; letter-spacing: 0.04em; }
+  .input-group input, .btn-submit { height: 29px; font-size: 10px; }
+}
+
+/* Wide, tall desktop screens: size the content row to its contents instead of filling the viewport. */
+@media (min-width: 1920px) and (min-height: 900px) {
+  .bento {
+    height: auto;
+    min-height: 100vh;
+    min-height: 100svh;
+    grid-template-rows: 54px auto auto;
+    align-content: start;
+    overflow: visible;
+  }
+  .cards-row { min-height: auto; }
+  .cards-row > .card {
+    height: auto;
+    min-height: auto;
+  }
+  .c-main-content { justify-content: center; }
+  .c-main-content .card-text {
+    flex: 0 1 auto;
+    overflow: visible;
+    padding-right: 0;
+  }
+}
+
+/* Mobile: preserve the existing one-column sequence and naturally flowing page. */
+@media (max-width: 768px) {
+  :root { --pp: 14px; --gap: 10px; }
+  .bento {
+    height: auto;
+    min-height: 100vh;
+    min-height: 100svh;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    overflow: visible;
+  }
+  .card:hover {
+    box-shadow: inset 0 1px 0 rgba(255,255,255,0.04), 0 2px 8px rgba(0,0,0,0.15);
+    border-color: var(--line);
+  }
+  .card.in-view {
+    border-color: rgba(84,212,242,0.45);
+    box-shadow: inset 0 1px 0 rgba(255,255,255,0.06), 0 8px 24px rgba(84,212,242,0.15);
+  }
+  .card { padding: 18px; }
+  .hamburger { display: flex; margin-left: auto; }
+  .hdr-nav { display: none; }
+  .cards-row { grid-template-columns: 1fr; flex: 0 0 auto; min-height: auto; }
+  .cards-row > .card { height: auto; }
+  .c-photo { padding: 32px 12px; }
+  .brand-visual { flex-direction: column; gap: 16px; }
+  .brand-logo-large { width: 120px; height: 120px; }
+  .c-main-content { min-height: auto; }
+  .c-main-content .card-text {
+    flex: none;
+    min-height: auto;
+    overflow: visible;
+    padding-right: 0;
+    font-size: 14px;
+    line-height: 1.55;
+  }
+  .c-contact { padding: 32px 16px; gap: 20px; }
+  .contact-form { max-width: 400px; margin: 0 auto; }
+  .input-group { max-width: 100%; text-align: left; }
+  .input-group label { text-align: left; padding-left: 16px; font-size: 11px; }
+  .input-group input { height: 52px; text-align: left; padding: 0 16px; font-size: 14px; }
+  .input-group input::placeholder { text-align: left; }
+  .btn-submit { height: 52px; font-size: 13px; }
+  .c-footer {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+    text-align: center;
+    padding: 20px 16px;
+    font-size: 12px;
+    line-height: 1.5;
+  }
+  .c-footer > div:nth-child(1) { order: 1; }
+  .c-footer > div:nth-child(3) { order: 2; }
+  .c-footer-links { order: 3; flex-direction: column; gap: 8px; }
+}
+
+@media (max-height: 480px) {
+  .menu-modal { align-items: flex-start; }
+  .menu-modal-inner { margin-block: auto; }
+}
+
+@media (max-width: 480px) {
+  :root { --pp: 12px; --gap: 8px; }
+  .card { padding: 16px; }
+  .card-text { font-size: 14px; }
+  .menu-modal { padding: 16px; }
+  .menu-modal-inner { padding: 24px 16px; }
+  .menu-modal-nav a { padding: 12px; gap: 8px; }
+  .menu-modal-nav a svg { width: 16px; height: 16px; }
+}
+@media (max-width: 360px) {
+  .menu-modal-nav a { padding: 10px; gap: 6px; }
+  .menu-modal-nav a svg { width: 14px; height: 14px; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .card, .menu-modal, .menu-modal.active, .menu-modal-inner, .menu-modal-close,
+  .menu-modal-nav a, .hamburger span, .c-footer a, .input-group input, .btn-submit {
+    transition: none;
+  }
+}
+
+/* Approved whole-pixel typography scale. Only the four agreed text elements are controlled here. */
+@media (min-width: 449px) {
+  .brand-title { font-size: 19px; }
+}
+@media (min-width: 768px) {
+  .brand-title { font-size: 20px; }
+  .contact-text h2 { font-size: 16px; }
+}
+@media (min-width: 1024px) {
+  .brand-title { font-size: 21px; }
+  .contact-text h2 { font-size: 17px; }
+}
+@media (min-width: 1440px) {
+  .brand-title { font-size: 22px; }
+  .contact-text h2 { font-size: 18px; }
+}
+@media (min-width: 1920px) {
+  .brand-title { font-size: 25px; }
+  .brand-subtitle { font-size: 18px; }
+  .contact-text h2 { font-size: 20px; }
+}
+@media (min-width: 2560px) {
+  .brand-title { font-size: 28px; }
+  .brand-subtitle { font-size: 20px; }
+  .contact-text h2 { font-size: 22px; }
+}
+@media (min-width: 1920px) and (min-height: 751px) {
+  .card-text { font-size: 15px; }
+}
+@media (min-width: 2560px) and (min-height: 751px) {
+  .card-text { font-size: 16px; }
+}
